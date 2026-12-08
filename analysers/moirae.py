@@ -63,3 +63,11 @@ class Tool(BaseTool2):
             return result.RESULT_UNKNOWN
 
         return result.RESULT_ERROR + " (unknown verdict)"
+
+    def get_value_from_output(self, output, identifier):
+        for line in output:
+            if identifier in line:
+                [_, val] = line.split(":")
+                return val.strip()
+
+        return "-"
